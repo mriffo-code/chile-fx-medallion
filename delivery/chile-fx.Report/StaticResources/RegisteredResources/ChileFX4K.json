@@ -1,0 +1,88 @@
+{
+  "name": "ChileFX 4K",
+  "dataColors": [
+    "#1F6FEB",
+    "#0F766E",
+    "#C2410C",
+    "#7C3AED",
+    "#B45309",
+    "#475569"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#111827",
+  "tableAccent": "#1F6FEB",
+  "textClasses": {
+    "largeTitle": {
+      "fontSize": 44,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#111827"
+    },
+    "title": {
+      "fontSize": 30,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#111827"
+    },
+    "header": {
+      "fontSize": 26,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#111827"
+    },
+    "callout": {
+      "fontSize": 80,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#111827"
+    },
+    "label": {
+      "fontSize": 20,
+      "color": "#374151"
+    },
+    "smallLabel": {
+      "fontSize": 18,
+      "color": "#6B7280"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [
+          {
+            "show": true,
+            "fontSize": 30
+          }
+        ],
+        "subTitle": [
+          {
+            "show": false
+          }
+        ],
+        "categoryAxis": [
+          {
+            "fontSize": 20,
+            "showAxisTitle": false
+          }
+        ],
+        "valueAxis": [
+          {
+            "fontSize": 20,
+            "showAxisTitle": false
+          }
+        ],
+        "legend": [
+          {
+            "show": true,
+            "position": "Top",
+            "fontSize": 20
+          }
+        ],
+        "padding": [
+          {
+            "top": 24,
+            "bottom": 24,
+            "left": 28,
+            "right": 28
+          }
+        ]
+      }
+    }
+  }
+}

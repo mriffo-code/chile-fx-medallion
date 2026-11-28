@@ -1,0 +1,15 @@
+relationship AutoDetected_e9b57be3-486d-43f0-aa56-c656da5ca0f3
+	fromColumn: FCT_INDICATOR_DAILY.INDICATOR_CODE
+	toColumn: DIM_INDICATOR.INDICATOR_CODE
+
+relationship AutoDetected_e57c65ed-1f0a-4402-8605-f94a7cd07349
+	fromColumn: MART_FX_MONTHLY.INDICATOR_CODE
+	toColumn: DIM_INDICATOR.INDICATOR_CODE
+
+relationship 1278cb0f-47e3-442f-8ba4-6b4c8b93f96a
+	fromColumn: FCT_INDICATOR_DAILY.OBS_DATE
+	toColumn: Date.Date
+
+relationship b8150d6e-3f92-485c-bfb2-93f9be4900f5
+	fromColumn: MART_FX_MONTHLY.MONTH
+	toColumn: Date.Date

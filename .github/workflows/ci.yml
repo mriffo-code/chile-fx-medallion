@@ -1,5 +1,6 @@
 name: ci
 on: [push, pull_request]
+
 jobs:
   lint-test:
     runs-on: ubuntu-latest
@@ -10,6 +11,25 @@ jobs:
       - run: pip install -r requirements-dev.txt
       - run: ruff check . && ruff format --check .
       - run: python -m pytest -q
+
+  dbt-parse:
+    runs-on: ubuntu-latest
+    env:
+      # parse never connects; dummy values only satisfy env_var() in profiles.yml
+      SNOWFLAKE_ACCOUNT: ci-dummy
+      SNOWFLAKE_USER: ci-dummy
+      SNOWFLAKE_PRIVATE_KEY_PATH: /tmp/ci-dummy.p8
+      DBT_PROFILES_DIR: .
+    defaults:
+      run: {working-directory: transform}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r ../airflow/requirements-dbt.txt
+      - run: dbt deps
+      - run: dbt parse
+
   secrets-scan:
     runs-on: ubuntu-latest
     steps:

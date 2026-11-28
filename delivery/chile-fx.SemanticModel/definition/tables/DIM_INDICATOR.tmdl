@@ -1,0 +1,39 @@
+table DIM_INDICATOR
+	lineageTag: 92f3497e-145b-4059-8d90-6ec58e4f93d0
+
+	column INDICATOR_CODE
+		dataType: string
+		lineageTag: a35fa606-315c-4e83-b315-2aa0705dae88
+		summarizeBy: none
+		sourceColumn: INDICATOR_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column INDICATOR_NAME
+		dataType: string
+		lineageTag: 6c7c8b9b-d5b0-4de2-b04f-4600483c39e9
+		summarizeBy: none
+		sourceColumn: INDICATOR_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column UNIT
+		dataType: string
+		lineageTag: 32875e47-f4d5-4d8f-ab47-60b52c646e50
+		summarizeBy: none
+		sourceColumn: UNIT
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_INDICATOR = m
+		mode: import
+		source =
+				let
+				    Origen = Snowflake.Databases("abifazl-ey77394.snowflakecomputing.com","WH_XS",[Implementation="2.0", Role="REPORTER"]),
+				    FX_Database = Origen{[Name="FX",Kind="Database"]}[Data],
+				    GOLD_Schema = FX_Database{[Name="GOLD",Kind="Schema"]}[Data],
+				    DIM_INDICATOR_Table = GOLD_Schema{[Name="DIM_INDICATOR",Kind="Table"]}[Data]
+				in
+				    DIM_INDICATOR_Table
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,98 @@
+table MART_FX_MONTHLY
+	lineageTag: 6d2e3255-0304-439d-a1a3-17ed6bdd9d87
+
+	measure 'Avg MoM %' = AVERAGE ( MART_FX_MONTHLY[MOM_PCT] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 6f352dcd-4c57-4dcd-b8dc-dc1c63be194c
+
+	column MONTH
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 397e8fca-d4c4-44b4-9461-3577014f0333
+		summarizeBy: none
+		sourceColumn: MONTH
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column INDICATOR_CODE
+		dataType: string
+		lineageTag: 6e65c7af-3719-49a2-926b-30054e7aa45d
+		summarizeBy: none
+		sourceColumn: INDICATOR_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column AVG_VALUE
+		dataType: double
+		lineageTag: 314dc952-fc84-4383-bf9c-146dada02733
+		summarizeBy: sum
+		sourceColumn: AVG_VALUE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MIN_VALUE
+		dataType: double
+		lineageTag: cc21a487-2beb-46c6-93a6-a765a05f946b
+		summarizeBy: sum
+		sourceColumn: MIN_VALUE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MAX_VALUE
+		dataType: double
+		lineageTag: c65c69d2-118f-4482-8eb8-0862606b0df6
+		summarizeBy: sum
+		sourceColumn: MAX_VALUE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column STDDEV_VALUE
+		dataType: double
+		lineageTag: f7042d19-ed42-4f3e-9e86-48f20cb55a99
+		summarizeBy: sum
+		sourceColumn: STDDEV_VALUE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column N_OBS
+		dataType: double
+		lineageTag: be2cc202-c639-40b5-a384-a2d0c32d3036
+		summarizeBy: sum
+		sourceColumn: N_OBS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MOM_PCT
+		dataType: double
+		lineageTag: 086b558d-374b-461f-a2d6-b3bf4f37e001
+		summarizeBy: sum
+		sourceColumn: MOM_PCT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition MART_FX_MONTHLY = m
+		mode: import
+		source =
+				let
+				    Origen = Snowflake.Databases("abifazl-ey77394.snowflakecomputing.com","WH_XS",[Implementation="2.0", Role="REPORTER"]),
+				    FX_Database = Origen{[Name="FX",Kind="Database"]}[Data],
+				    GOLD_Schema = FX_Database{[Name="GOLD",Kind="Schema"]}[Data],
+				    MART_FX_MONTHLY_Table = GOLD_Schema{[Name="MART_FX_MONTHLY",Kind="Table"]}[Data]
+				in
+				    MART_FX_MONTHLY_Table
+
+	annotation PBI_ResultType = Table

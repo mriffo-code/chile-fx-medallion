@@ -29,3 +29,6 @@ Thumbs.db
 # agent runner scripts + logs, terraform saved plans
 .agent/
 infra/tfplan
+# Power BI project: local cache (imported data) and per-user settings
+**/.pbi/cache.abf
+**/.pbi/localSettings.json

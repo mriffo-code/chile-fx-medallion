@@ -1,0 +1,59 @@
+table Date
+	lineageTag: 69afbf56-16b8-4171-94fa-ffa1618828af
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: mmm yyyy
+		lineageTag: e3ca43b3-b328-49cc-8649-61799911dfcc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 482d2d43-4711-468f-9aa6-e863ffbda0ce
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: string
+		lineageTag: a8034d37-34ab-4baf-b083-601085ee2719
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Start'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9df86746-a334-4acb-aa68-989897e3bd73
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Start]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Label'
+		dataType: string
+		lineageTag: 50d5d191-43eb-487b-8346-cf48a3fb3442
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Label]
+		sortByColumn: 'Month Start'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Date = calculated
+		mode: import
+		source = VAR _min = MIN ( FCT_INDICATOR_DAILY[OBS_DATE] ) VAR _max = MAX ( FCT_INDICATOR_DAILY[OBS_DATE] ) RETURN ADDCOLUMNS ( CALENDAR ( DATE ( YEAR ( _min ), 1, 1 ), DATE ( YEAR ( _max ), 12, 31 ) ), "Year", YEAR ( [Date] ), "Month", FORMAT ( [Date], "yyyy-mm" ), "Month Start", DATE ( YEAR ( [Date] ), MONTH ( [Date] ), 1 ), "Month Label", FORMAT ( [Date], "mmm yyyy" ) )
+
+	annotation PBI_Id = 9848d0e982ad4282b40e8386efb09b47

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "page_title",
+  "position": {
+    "x": 59.251870324189525,
+    "y": 40.399002493765586,
+    "z": 0,
+    "height": 121.19700748129677,
+    "width": 3722.0947630922692,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Chilean indicators — UF, USD/CLP, EUR/CLP",
+                    "textStyle": {
+                      "fontSize": "40pt",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "   ·   Source: mindicador.cl → S3 → Snowflake → dbt GOLD (tested)",
+                    "textStyle": {
+                      "fontSize": "20pt",
+                      "color": "#6B7280"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,21 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-CL
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["DIM_INDICATOR","FCT_INDICATOR_DAILY","MART_FX_MONTHLY"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DIM_INDICATOR
+ref table FCT_INDICATOR_DAILY
+ref table MART_FX_MONTHLY
+ref table Date
+
+ref cultureInfo es-ES

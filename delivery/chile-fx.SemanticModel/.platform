@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "chile-fx"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "43f50f3b-4e2e-4a34-b0ef-391e9ff23c1c"
+  }
+}

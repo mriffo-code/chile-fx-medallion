@@ -1,0 +1,132 @@
+table FCT_INDICATOR_DAILY
+	lineageTag: c8305360-095f-4b71-939d-0c53addc22a2
+
+	measure 'Avg Value' = AVERAGE ( FCT_INDICATOR_DAILY[VALUE] )
+		formatString: #,0.00
+		lineageTag: c3fd3492-505a-48a8-af33-52a485e47174
+
+	measure 'Avg Value PM' = CALCULATE ( [Avg Value], DATEADD ( 'Date'[Date], -1, MONTH ) )
+		formatString: #,0.00
+		lineageTag: 7a0f70c3-7285-40c6-9677-9fe2228747ec
+
+	measure 'MoM %' = DIVIDE ( [Avg Value] - [Avg Value PM], [Avg Value PM] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 4c6037d2-2c39-471d-8ccf-02979cd441eb
+
+	measure '30D Avg' = VAR _end = MAX ( 'Date'[Date] ) RETURN CALCULATE ( [Avg Value], DATESINPERIOD ( 'Date'[Date], _end, -30, DAY ) )
+		formatString: #,0.00
+		lineageTag: ed41ceb8-bb18-4a9e-8fd5-5bf4105300f1
+
+	measure '30D Volatility' = VAR _end = MAX ( 'Date'[Date] ) RETURN CALCULATE ( STDEV.S ( FCT_INDICATOR_DAILY[VALUE] ), DATESINPERIOD ( 'Date'[Date], _end, -30, DAY ) )
+		formatString: #,0.00
+		lineageTag: b21d7849-3415-45e3-bb96-8e2344862819
+
+	measure 'Band Upper' = [30D Avg] + [30D Volatility]
+		formatString: #,0.00
+		lineageTag: cfe16092-36be-4b90-9f2c-f1feef02f141
+
+	measure 'Band Lower' = [30D Avg] - [30D Volatility]
+		formatString: #,0.00
+		lineageTag: 76de7f58-603d-4d59-9dd5-fc0fe50543b5
+
+	measure 'Latest Value' = LASTNONBLANKVALUE ( 'Date'[Date], SUM ( FCT_INDICATOR_DAILY[VALUE] ) )
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 7f4b8e0f-7e39-4cdf-a4ca-bac1b43c30e5
+
+	measure 'Cumulative % YTD' = VAR _y = MAX ( 'Date'[Year] ) VAR _firstDate = CALCULATE ( MIN ( FCT_INDICATOR_DAILY[OBS_DATE] ), REMOVEFILTERS ( 'Date' ), 'Date'[Year] = _y ) VAR _base = CALCULATE ( [Avg Value], REMOVEFILTERS ( 'Date' ), 'Date'[Date] = _firstDate ) RETURN IF ( NOT ISBLANK ( [Avg Value] ), DIVIDE ( [Avg Value], _base ) - 1 )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: cceb4988-b858-4d49-88cf-e415085da31b
+
+	measure 'Daily % Change' = AVERAGE ( FCT_INDICATOR_DAILY[PCT_CHANGE] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 8af694a3-33a9-4271-8fba-287d82398aec
+
+	measure '30D Return Volatility' = VAR _end = MAX ( 'Date'[Date] ) RETURN CALCULATE ( STDEV.S ( FCT_INDICATOR_DAILY[PCT_CHANGE] ), DATESINPERIOD ( 'Date'[Date], _end, -30, DAY ) )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: b4b568e0-df0b-4c22-9632-5ae6dd5346eb
+
+	measure 'Return Band Upper' = [30D Return Volatility]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 95da3178-f3e3-4ed7-b07e-49c7f4eab554
+
+	measure 'Return Band Lower' = - [30D Return Volatility]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: ef7afd4f-8b3f-42c0-a787-87baa6620925
+
+	measure 'Cumulative % Month End' = VAR _y = MAX ( 'Date'[Year] ) VAR _firstDate = CALCULATE ( MIN ( FCT_INDICATOR_DAILY[OBS_DATE] ), REMOVEFILTERS ( 'Date' ), 'Date'[Year] = _y ) VAR _base = CALCULATE ( [Avg Value], REMOVEFILTERS ( 'Date' ), 'Date'[Date] = _firstDate ) VAR _last = LASTNONBLANKVALUE ( 'Date'[Date], [Avg Value] ) RETURN IF ( NOT ISBLANK ( _last ), DIVIDE ( _last, _base ) - 1 )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: b4bd4c89-8ff6-47b4-8d07-669e727b267b
+
+	measure 'Daily Move Std Dev' = STDEV.S ( FCT_INDICATOR_DAILY[PCT_CHANGE] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 38a1acf1-01dd-4d16-a1df-ed664bf54637
+
+	measure 'Daily Move Upper' = [Daily % Change] + [Daily Move Std Dev]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: eb938b1b-73d2-4742-84b1-552b49982b24
+
+	measure 'Daily Move Lower' = [Daily % Change] - [Daily Move Std Dev]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 2f5bc144-2350-4aab-9135-dc13c67247af
+
+	column INDICATOR_CODE
+		dataType: string
+		lineageTag: b777b5f6-63b2-4685-920f-ac7237e65b0f
+		summarizeBy: none
+		sourceColumn: INDICATOR_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column OBS_DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e48c7b57-59a0-4664-9c8e-add3d0fdd665
+		summarizeBy: none
+		sourceColumn: OBS_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column VALUE
+		dataType: double
+		lineageTag: 5fa36064-d6b1-4fb3-ada8-c633ce083cf5
+		summarizeBy: sum
+		sourceColumn: VALUE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PREV_VALUE
+		dataType: double
+		lineageTag: 7bf65f1f-3f3d-46ea-ac2d-f798cb17a256
+		summarizeBy: sum
+		sourceColumn: PREV_VALUE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PCT_CHANGE
+		dataType: double
+		lineageTag: ca3357d3-60cf-47dd-87f5-4d29ed720064
+		summarizeBy: sum
+		sourceColumn: PCT_CHANGE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition FCT_INDICATOR_DAILY = m
+		mode: import
+		source =
+				let
+				    Origen = Snowflake.Databases("abifazl-ey77394.snowflakecomputing.com","WH_XS",[Implementation="2.0", Role="REPORTER"]),
+				    FX_Database = Origen{[Name="FX",Kind="Database"]}[Data],
+				    GOLD_Schema = FX_Database{[Name="GOLD",Kind="Schema"]}[Data],
+				    FCT_INDICATOR_DAILY_Table = GOLD_Schema{[Name="FCT_INDICATOR_DAILY",Kind="Table"]}[Data]
+				in
+				    FCT_INDICATOR_DAILY_Table
+
+	annotation PBI_ResultType = Table
