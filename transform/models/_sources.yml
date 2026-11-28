@@ -7,3 +7,8 @@ sources:
       - name: indicators
         identifier: INDICATORS
         description: One row per bronze JSON file (full year series per indicator per run date).
+        config:
+          loaded_at_field: loaded_at
+          freshness:
+            warn_after: {count: 2, period: day}
+            error_after: {count: 4, period: day}

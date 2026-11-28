@@ -1,7 +1,7 @@
 # Windows: install make once with `scoop install make` (or use Git Bash).
 TF = terraform -chdir=infra
 
-.PHONY: up down logs ps dbt load test lint tf-init tf-plan tf-apply tf-destroy
+.PHONY: up down logs ps dbt load build dq-demo test lint tf-init tf-plan tf-apply tf-destroy
 
 up:
 	docker compose up -d --build
@@ -23,6 +23,16 @@ dbt:
 load:
 	docker compose exec airflow python -m load.s3_to_stage
 	docker compose --profile dev run --rm dbt run-operation copy_into_raw
+
+build:
+	docker compose --profile dev run --rm dbt build --target prod
+
+# DQ gate #2 demo: inject a negative USD value into RAW -> build must FAIL before GOLD
+dq-demo:
+	docker compose --profile dev run --rm dbt run-operation dq_demo --args "{action: insert}"
+	-docker compose --profile dev run --rm dbt build --target prod
+	docker compose --profile dev run --rm dbt run-operation dq_demo --args "{action: delete}"
+	docker compose --profile dev run --rm dbt build --target prod --full-refresh
 
 test:
 	python -m pytest -q

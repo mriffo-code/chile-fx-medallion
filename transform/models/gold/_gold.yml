@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: dim_indicator
+    columns:
+      - name: indicator_code
+        data_tests: [unique, not_null]
+
+  - name: fct_indicator_daily
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [indicator_code, obs_date]
+    columns:
+      - name: indicator_code
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_indicator')
+                field: indicator_code
+      - name: obs_date
+        data_tests: [not_null]
+
+  - name: mart_fx_monthly
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [indicator_code, month]
+    columns:
+      - name: month
+        data_tests: [not_null]
+      - name: indicator_code
+        data_tests: [not_null]
