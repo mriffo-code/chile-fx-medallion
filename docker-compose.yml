@@ -1,0 +1,65 @@
+name: chile-fx-medallion
+
+x-airflow-image: &airflow-image
+  build: ./airflow
+  image: chile-fx-medallion/airflow:3.4.0
+
+services:
+  postgres:
+    image: postgres:16.16
+    environment:
+      POSTGRES_USER: ${AIRFLOW_DB_USER:-airflow}
+      POSTGRES_PASSWORD: ${AIRFLOW_DB_PASSWORD:-airflow}  # local-only, not exposed on the host
+      POSTGRES_DB: airflow
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d airflow"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  airflow:
+    <<: *airflow-image
+    command: standalone
+    env_file: .env
+    environment:
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${AIRFLOW_DB_USER:-airflow}:${AIRFLOW_DB_PASSWORD:-airflow}@postgres:5432/airflow
+      AIRFLOW__CORE__DEFAULT_TIMEZONE: America/Santiago
+      AWS_PROFILE: ${AWS_PROFILE:-default}
+      DBT_PROFILES_DIR: /opt/airflow/transform
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./extract:/opt/airflow/extract
+      - ./transform:/opt/airflow/transform
+      - ./airflow-logs:/opt/airflow/logs
+      - ~/.aws:/home/airflow/.aws:ro   # `aws login` session; no keys in .env
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:8080/api/v2/monitor/health"]
+      interval: 15s
+      timeout: 10s
+      retries: 20
+      start_period: 60s
+    restart: unless-stopped
+
+  dbt:
+    <<: *airflow-image
+    profiles: ["dev"]
+    entrypoint: ["/home/airflow/dbt-venv/bin/dbt"]
+    working_dir: /opt/airflow/transform
+    env_file: .env
+    environment:
+      DBT_PROFILES_DIR: /opt/airflow/transform
+    volumes:
+      - ./transform:/opt/airflow/transform
+
+volumes:
+  pgdata:

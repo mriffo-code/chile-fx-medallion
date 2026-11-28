@@ -1,0 +1,4 @@
+# Installed into an isolated virtualenv (/home/airflow/dbt-venv) so dbt's
+# dependency pins never clash with Airflow's constraints.
+dbt-core==1.12.7
+dbt-snowflake==1.12.5
