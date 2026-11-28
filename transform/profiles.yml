@@ -1,0 +1,17 @@
+# Committed on purpose: every value comes from env vars (.env), no secrets here.
+# Auth is RSA key-pair (Snowflake service users cannot use passwords).
+chile_fx:
+  target: dev
+  outputs:
+    dev: &snowflake
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      private_key_path: "{{ env_var('SNOWFLAKE_PRIVATE_KEY_PATH') }}"
+      role: "{{ env_var('SNOWFLAKE_ROLE', 'TRANSFORMER') }}"
+      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE', 'WH_XS') }}"
+      database: "{{ env_var('SNOWFLAKE_DATABASE', 'FX') }}"
+      schema: SILVER
+      threads: 4
+    prod:
+      <<: *snowflake

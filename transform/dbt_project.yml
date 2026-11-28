@@ -1,0 +1,18 @@
+name: chile_fx
+version: "1.0.0"
+config-version: 2
+profile: chile_fx
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+target-path: target
+clean-targets: [target, dbt_packages]
+
+models:
+  chile_fx:
+    silver:
+      +schema: SILVER
+    gold:
+      +schema: GOLD
+      +materialized: table

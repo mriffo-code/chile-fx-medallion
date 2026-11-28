@@ -5,3 +5,5 @@ boto3==1.43.117
 botocore[crt]==1.43.117  # [crt] = `aws login` credential provider; pins awscrt exactly
 pydantic==2.14.2
 requests==2.34.2
+apache-airflow-providers-snowflake==6.20.0
+snowflake-connector-python==4.8.1

@@ -1,7 +1,7 @@
 # Windows: install make once with `scoop install make` (or use Git Bash).
 TF = terraform -chdir=infra
 
-.PHONY: up down logs ps dbt test lint tf-init tf-plan tf-apply tf-destroy
+.PHONY: up down logs ps dbt load test lint tf-init tf-plan tf-apply tf-destroy
 
 up:
 	docker compose up -d --build
@@ -18,6 +18,11 @@ ps:
 # usage: make dbt ARGS="debug"
 dbt:
 	docker compose --profile dev run --rm dbt $(ARGS)
+
+# bronze (S3) -> internal stage (PUT new files) -> RAW.INDICATORS (COPY INTO); idempotent
+load:
+	docker compose exec airflow python -m load.s3_to_stage
+	docker compose --profile dev run --rm dbt run-operation copy_into_raw
 
 test:
 	python -m pytest -q

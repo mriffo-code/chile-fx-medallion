@@ -36,9 +36,12 @@ services:
     volumes:
       - ./dags:/opt/airflow/dags
       - ./extract:/opt/airflow/extract
+      - ./load:/opt/airflow/load
       - ./transform:/opt/airflow/transform
       - ./airflow-logs:/opt/airflow/logs
+      - ./.secrets:/opt/airflow/.secrets:ro   # Snowflake private keys (git-ignored)
       - ~/.aws:/home/airflow/.aws:ro   # `aws login` session; no keys in .env
+      - ~/.aws/login:/home/airflow/.aws/login   # rw: botocore refreshes the `aws login` token cache here
     depends_on:
       postgres:
         condition: service_healthy
@@ -60,6 +63,7 @@ services:
       DBT_PROFILES_DIR: /opt/airflow/transform
     volumes:
       - ./transform:/opt/airflow/transform
+      - ./.secrets:/opt/airflow/.secrets:ro
 
 volumes:
   pgdata:

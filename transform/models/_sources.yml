@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: RAW
+    tables:
+      - name: indicators
+        identifier: INDICATORS
+        description: One row per bronze JSON file (full year series per indicator per run date).
