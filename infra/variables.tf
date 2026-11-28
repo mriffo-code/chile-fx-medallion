@@ -1,7 +1,7 @@
 variable "region" {
-  description = "Same region as the Snowflake account (AWS_SA_EAST_1) to avoid cross-region transfer."
+  description = "Project region. The AWS Free plan SCP denies S3 outside it, so the lake lives here; Snowflake (sa-east-1) reads it cross-region (KB/day, ~$0)."
   type        = string
-  default     = "sa-east-1"
+  default     = "us-east-2"
 }
 
 # Filled in P1-T3 from `DESC INTEGRATION s3_int` in Snowflake. Until then the role trusts
