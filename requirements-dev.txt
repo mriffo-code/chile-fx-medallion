@@ -1,4 +1,10 @@
 pre-commit==4.2.0
 ruff==0.11.8
 pytest==8.3.5
-moto[s3,kinesis,dynamodb,lambda]==5.1.4
+moto[s3]==5.2.5
+responses==0.26.3
+# runtime libs, same pins as airflow/requirements.txt
+boto3==1.43.117
+botocore==1.43.117
+pydantic==2.14.2
+requests==2.34.2

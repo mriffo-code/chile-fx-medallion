@@ -23,7 +23,7 @@ test:
 	python -m pytest -q
 
 lint:
-	ruff check . && ruff format --check .
+	python -m ruff check . && python -m ruff format --check .
 
 tf-init:
 	$(TF) init

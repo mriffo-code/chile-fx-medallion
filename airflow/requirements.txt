@@ -2,6 +2,6 @@
 # Pins below match constraints-3.4.0/constraints-3.12.txt exactly.
 apache-airflow-providers-amazon==9.39.0
 boto3==1.43.117
-botocore==1.43.117
+botocore[crt]==1.43.117  # [crt] = `aws login` credential provider; pins awscrt exactly
 pydantic==2.14.2
 requests==2.34.2
