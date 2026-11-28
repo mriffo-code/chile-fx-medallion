@@ -70,3 +70,9 @@ Other targets: `make test`, `make lint`, `make load`, `make build`, `make dq-dem
 - **Observability:** dbt artifacts → elementary or a dbt test-results table, with alerts on failure.
 
 Progress log and every decision: [PROGRESS.md](PROGRESS.md). Power BI build guide: [delivery/POWERBI_GUIDE.md](delivery/POWERBI_GUIDE.md).
+
+
+## More
+
+- Streaming companion project: [clickstream-live](https://github.com/mriffo-code/clickstream-live)
+- LinkedIn posts: [LINKEDIN_POSTS.md](https://github.com/mriffo-code/clickstream-live/blob/main/docs/LINKEDIN_POSTS.md)
