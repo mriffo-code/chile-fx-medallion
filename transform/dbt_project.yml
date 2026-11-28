@@ -13,6 +13,7 @@ models:
   chile_fx:
     silver:
       +schema: SILVER
+      +materialized: table
     gold:
       +schema: GOLD
       +materialized: table

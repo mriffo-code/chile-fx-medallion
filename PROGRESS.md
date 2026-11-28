@@ -8,6 +8,7 @@
 | P1-T1 Docker Compose: Airflow 3 + Postgres | done | 2026-11-28 | Airflow 3.4.0 (py3.12) standalone + LocalExecutor, postgres:16.16 with healthcheck, `dbt` service (profile `dev`). `~/.aws` mounted read-only. Verify: `curl` localhost:8080 -> 200, postgres healthy. |
 | P1-T2 Extract + DQ gate #1 | done | 2026-11-28 | `extract/indicators.py` (Pydantic gate: valor > 0, serie non-empty; raises ValueError with error count). 5 tests (valid, empty series, negative, HTTP 500, key) + smoke = 6 passed. Real run for ds=2026-11-27 landed 5 objects (uf 343, dolar 230, euro 230, utm 12, tpm 230 points = 1,045). |
 | P1-T3 Snowflake setup + load | done | 2026-11-28 | `transform/snowflake_setup.sql` run as ACCOUNTADMIN. DBT_USER/PBI_USER = SERVICE + RSA key, no password. Load = `load/s3_to_stage.py` (PUT new S3 bronze files to internal stage) + dbt `copy_into_raw` (COPY). Run 1: 5 files staged + 5 loaded; run 2: 0 + 0 (idempotent). |
+| P1-T4 dbt models (silver + gold) | done | 2026-11-28 | `stg_indicators` (incremental merge on indicator_code+obs_date, flatten `payload:serie`, dedupe latest `loaded_at`), gold `dim_indicator`, `fct_indicator_daily` (lag + pct_change), `mart_fx_monthly` (avg/min/max/stddev + MoM). dbt_utils 1.4.1. `dbt build --target prod`: 0 errors. |
 
 ## Decisions
 - No IAM users/access keys: the new AWS experience uses `aws login` (12 h sessions).
