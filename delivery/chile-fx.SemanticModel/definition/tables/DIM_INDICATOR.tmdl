@@ -25,6 +25,22 @@ table DIM_INDICATOR
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Indicator Order' = SWITCH ( [INDICATOR_CODE], "uf", 1, "dolar", 2, "euro", 3, "utm", 4, "tpm", 5, 9 )
+		dataType: int64
+		formatString: 0
+		lineageTag: e6e8a91d-1b80-5591-893a-b935c7e89be2
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Indicator = SWITCH ( [INDICATOR_CODE], "uf", "UF", "dolar", "USD/CLP", "euro", "EUR/CLP", "utm", "UTM", "tpm", "TPM", [INDICATOR_CODE] )
+		dataType: string
+		lineageTag: 6b781690-a2c6-54ef-9bbc-d9ee49e7b01d
+		summarizeBy: none
+		sortByColumn: 'Indicator Order'
+
+		annotation SummarizationSetBy = Automatic
+
 	partition DIM_INDICATOR = m
 		mode: import
 		source =

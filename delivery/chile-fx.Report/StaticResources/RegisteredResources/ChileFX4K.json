@@ -1,85 +1,96 @@
 {
-  "name": "ChileFX 4K",
+  "name": "ChileFX 4K Dark",
   "dataColors": [
-    "#1F6FEB",
-    "#0F766E",
-    "#C2410C",
-    "#7C3AED",
-    "#B45309",
-    "#475569"
+    "#338ced",
+    "#e76624",
+    "#00a888",
+    "#9887ef",
+    "#d28e05",
+    "#94A3B8"
   ],
-  "background": "#FFFFFF",
-  "foreground": "#111827",
-  "tableAccent": "#1F6FEB",
+  "background": "#0E1223",
+  "foreground": "#F8FAFC",
+  "tableAccent": "#338ced",
   "textClasses": {
     "largeTitle": {
       "fontSize": 44,
       "fontFace": "Segoe UI Semibold",
-      "color": "#111827"
+      "color": "#F8FAFC"
     },
     "title": {
       "fontSize": 30,
       "fontFace": "Segoe UI Semibold",
-      "color": "#111827"
+      "color": "#F8FAFC"
     },
     "header": {
       "fontSize": 26,
       "fontFace": "Segoe UI Semibold",
-      "color": "#111827"
+      "color": "#F8FAFC"
     },
     "callout": {
       "fontSize": 80,
       "fontFace": "Segoe UI Semibold",
-      "color": "#111827"
+      "color": "#F8FAFC"
     },
     "label": {
       "fontSize": 20,
-      "color": "#374151"
+      "color": "#F8FAFC"
     },
     "smallLabel": {
       "fontSize": 18,
-      "color": "#6B7280"
+      "color": "#F8FAFC"
     }
   },
   "visualStyles": {
-    "*": {
+    "page": {
       "*": {
-        "title": [
+        "background": [
           {
-            "show": true,
-            "fontSize": 30
+            "color": {
+              "solid": {
+                "color": "#020617"
+              }
+            },
+            "transparency": 0
           }
         ],
-        "subTitle": [
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#020617"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#0E1223"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
           {
             "show": false
           }
         ],
-        "categoryAxis": [
+        "title": [
           {
-            "fontSize": 20,
-            "showAxisTitle": false
-          }
-        ],
-        "valueAxis": [
-          {
-            "fontSize": 20,
-            "showAxisTitle": false
-          }
-        ],
-        "legend": [
-          {
-            "show": true,
-            "position": "Top",
-            "fontSize": 20
-          }
-        ],
-        "padding": [
-          {
-            "top": 24,
-            "bottom": 24,
-            "left": 28,
-            "right": 28
+            "fontColor": {
+              "solid": {
+                "color": "#F8FAFC"
+              }
+            }
           }
         ]
       }

@@ -69,6 +69,62 @@ table FCT_INDICATOR_DAILY
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 2f5bc144-2350-4aab-9135-dc13c67247af
 
+	/// HTML KPI card for the HTML Content visual: latest value, change over the last 90 days,
+	/// and a 90-day sparkline of % change. The sparkline's value axis always includes zero.
+	measure 'KPI Card HTML' =
+			VAR _code = SELECTEDVALUE ( DIM_INDICATOR[INDICATOR_CODE] )
+			VAR _name = SWITCH ( _code, "uf", "UF", "dolar", "USD / CLP", "euro", "EUR / CLP", _code )
+			VAR _sub = SWITCH ( _code, "uf", "Unidad de Fomento · CLP", "dolar", "Dólar observado · CLP per USD", "euro", "Euro · CLP per EUR", "" )
+			VAR _color = SWITCH ( _code, "uf", "#338ced", "dolar", "#e76624", "euro", "#00a888", "#94A3B8" )
+			VAR _lastDate = CALCULATE ( MAX ( FCT_INDICATOR_DAILY[OBS_DATE] ) )
+			VAR _last = CALCULATE ( MAX ( FCT_INDICATOR_DAILY[VALUE] ), FCT_INDICATOR_DAILY[OBS_DATE] = _lastDate, REMOVEFILTERS ( 'Date' ) )
+			VAR _pts0 =
+				CALCULATETABLE (
+					SUMMARIZE ( FCT_INDICATOR_DAILY, FCT_INDICATOR_DAILY[OBS_DATE], FCT_INDICATOR_DAILY[VALUE] ),
+					FCT_INDICATOR_DAILY[OBS_DATE] > _lastDate - 90,
+					REMOVEFILTERS ( 'Date' )
+				)
+			VAR _firstDate = MINX ( _pts0, FCT_INDICATOR_DAILY[OBS_DATE] )
+			VAR _base = MAXX ( FILTER ( _pts0, FCT_INDICATOR_DAILY[OBS_DATE] = _firstDate ), FCT_INDICATOR_DAILY[VALUE] )
+			VAR _pts = ADDCOLUMNS ( _pts0, "@p", DIVIDE ( FCT_INDICATOR_DAILY[VALUE], _base ) - 1 )
+			VAR _chg = DIVIDE ( _last, _base ) - 1
+			VAR _lo = MIN ( 0, MINX ( _pts, [@p] ) )
+			VAR _hi = MAX ( 0, MAXX ( _pts, [@p] ) )
+			VAR _rng = IF ( _hi - _lo = 0, 1, _hi - _lo )
+			VAR _span = MAX ( 1, INT ( _lastDate - _firstDate ) )
+			VAR _W = 1000
+			VAR _H = 220
+			-- integer coordinates only: FORMAT with decimals would use the model's comma decimal separator
+			VAR _poly =
+				CONCATENATEX (
+					_pts,
+					FORMAT ( ROUND ( INT ( FCT_INDICATOR_DAILY[OBS_DATE] - _firstDate ) / _span * _W, 0 ), "0" ) & ","
+						& FORMAT ( ROUND ( 8 + ( _hi - [@p] ) / _rng * ( _H - 16 ), 0 ), "0" ),
+					" ",
+					FCT_INDICATOR_DAILY[OBS_DATE], ASC
+				)
+			VAR _zeroY = FORMAT ( ROUND ( 8 + _hi / _rng * ( _H - 16 ), 0 ), "0" )
+			VAR _arrow = IF ( _chg >= 0, "&#9650;", "&#9660;" )
+			VAR _valueTxt = FORMAT ( _last, "$#,0.00" )
+			VAR _chgTxt = FORMAT ( _chg, "+0.00%;-0.00%;0.00%" )
+			RETURN
+				"<div style='box-sizing:border-box;height:100%;padding:26px 34px;background:#0E1223;border:1px solid #1E293B;border-radius:16px;font-family:Segoe UI,sans-serif;color:#F8FAFC;display:flex;gap:28px;align-items:stretch'>"
+					& "<div style='flex:0 0 50%;display:flex;flex-direction:column;justify-content:space-between'>"
+					& "<div><div style='display:flex;align-items:center;gap:12px'><span style='width:16px;height:16px;border-radius:4px;background:" & _color & "'></span>"
+					& "<span style='font-size:34px;font-weight:600;letter-spacing:.5px'>" & _name & "</span></div>"
+					& "<div style='font-size:23px;color:#94A3B8;margin-top:4px'>" & _sub & "</div></div>"
+					& "<div style='font-family:Cascadia Mono,Consolas,monospace;font-size:84px;font-weight:600;line-height:1'>" & _valueTxt & "</div>"
+					& "<div style='font-size:23px;color:#94A3B8'>as of " & FORMAT ( _lastDate, "yyyy-mm-dd" ) & "</div></div>"
+					& "<div style='flex:1;display:flex;flex-direction:column;justify-content:space-between'>"
+					& "<div style='align-self:flex-end;font-family:Cascadia Mono,Consolas,monospace;font-size:28px;padding:6px 16px;border-radius:999px;background:#1A1E2F;border:1px solid #334155'>" & _arrow & " " & _chgTxt & " <span style='color:#94A3B8'>90d</span></div>"
+					& "<svg viewBox='0 0 " & _W & " " & _H & "' preserveAspectRatio='none' style='width:100%;height:150px'>" & "<title>" & _name & ": " & _chgTxt & " from " & FORMAT ( _firstDate, "yyyy-mm-dd" ) & " to " & FORMAT ( _lastDate, "yyyy-mm-dd" ) & " (90 days)</title>"
+					& "<line x1='0' x2='" & _W & "' y1='" & _zeroY & "' y2='" & _zeroY & "' stroke='#475569' stroke-width='2' stroke-dasharray='6 6' vector-effect='non-scaling-stroke'/>"
+					& "<polyline fill='none' stroke='" & _color & "' stroke-width='4' stroke-linejoin='round' stroke-linecap='round' vector-effect='non-scaling-stroke' points='" & _poly & "'/></svg>"
+					& "<div style='font-size:20px;color:#94A3B8;text-align:right'>last 90 days · dashed line = 0%</div></div>"
+					& "</div>"
+		displayFolder: HTML
+		lineageTag: 947fc155-c24c-57b4-b127-940454b52f87
+
 	column INDICATOR_CODE
 		dataType: string
 		lineageTag: b777b5f6-63b2-4685-920f-ac7237e65b0f

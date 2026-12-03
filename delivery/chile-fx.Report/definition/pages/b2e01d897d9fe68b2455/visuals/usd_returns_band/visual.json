@@ -1,19 +1,19 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "usd_returns_band",
   "position": {
     "x": 60,
-    "y": 1060,
+    "y": 1130,
     "z": 5000,
+    "height": 470,
     "width": 3720,
-    "height": 520,
     "tabOrder": 5000
   },
   "visual": {
-    "visualType": "lineChart",
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
     "query": {
       "queryState": {
-        "Category": {
+        "dataset": {
           "projections": [
             {
               "field": {
@@ -23,18 +23,12 @@
                       "Entity": "Date"
                     }
                   },
-                  "Property": "Month Label"
+                  "Property": "Month Start"
                 }
               },
-              "queryRef": "Date.Month Label",
-              "nativeQueryRef": "Month Label",
-              "active": true
-            }
-          ],
-          "showAll": true
-        },
-        "Y": {
-          "projections": [
+              "queryRef": "Date.Month Start",
+              "nativeQueryRef": "Month Start"
+            },
             {
               "field": {
                 "Measure": {
@@ -82,212 +76,112 @@
       }
     },
     "objects": {
-      "categoryAxis": [
+      "vega": [
         {
           "properties": {
-            "fontSize": {
+            "provider": {
               "expr": {
                 "Literal": {
-                  "Value": "18D"
+                  "Value": "'vegaLite'"
                 }
               }
             },
-            "showAxisTitle": {
+            "jsonSpec": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "'{\"$schema\": \"https://vega.github.io/schema/vega-lite/v5.json\", \"data\": {\"name\": \"dataset\"}, \"title\": {\"text\": \"USD/CLP daily moves by month\", \"subtitle\": \"Average daily % change (line) and ±1σ range of that month''s daily moves (band) · hover for values\"}, \"width\": \"container\", \"height\": \"container\", \"padding\": {\"left\": 30, \"right\": 230, \"top\": 22, \"bottom\": 16}, \"transform\": [{\"calculate\": \"timeFormat(datum[''Month Start''],''%b'')\", \"as\": \"Mon\"}, {\"calculate\": \"timeFormat(datum[''Month Start''],''%Y'')\", \"as\": \"Yr\"}], \"encoding\": {\"x\": {\"field\": \"Mon\", \"type\": \"ordinal\", \"title\": null, \"sort\": [\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\", \"Jul\", \"Aug\", \"Sep\", \"Oct\", \"Nov\", \"Dec\"], \"scale\": {\"domain\": [\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\", \"Jul\", \"Aug\", \"Sep\", \"Oct\", \"Nov\", \"Dec\"]}, \"axis\": {\"labelAngle\": 0}}}, \"layer\": [{\"mark\": {\"type\": \"area\", \"color\": \"#e76624\", \"opacity\": 0.18, \"interpolate\": \"monotone\"}, \"encoding\": {\"y\": {\"field\": \"Daily Move Lower\", \"type\": \"quantitative\", \"title\": null, \"axis\": {\"format\": \"+.1%\", \"tickCount\": 5}, \"scale\": {\"zero\": true}}, \"y2\": {\"field\": \"Daily Move Upper\"}}}, {\"mark\": {\"type\": \"rule\", \"color\": \"#475569\", \"strokeWidth\": 1.5}, \"encoding\": {\"y\": {\"datum\": 0}}}, {\"mark\": {\"type\": \"line\", \"color\": \"#e76624\", \"interpolate\": \"monotone\"}, \"encoding\": {\"y\": {\"field\": \"Daily % Change\", \"type\": \"quantitative\"}}}, {\"mark\": {\"type\": \"point\", \"color\": \"#e76624\", \"filled\": true}, \"encoding\": {\"y\": {\"field\": \"Daily % Change\", \"type\": \"quantitative\"}, \"size\": {\"condition\": {\"param\": \"hover\", \"empty\": false, \"value\": 260}, \"value\": 90}}}, {\"params\": [{\"name\": \"hover\", \"select\": {\"type\": \"point\", \"fields\": [\"Mon\"], \"on\": \"pointerover\", \"nearest\": true, \"clear\": \"pointerout\"}}], \"mark\": {\"type\": \"rule\", \"color\": \"#94A3B8\", \"strokeWidth\": 2, \"strokeDash\": [6, 6]}, \"encoding\": {\"opacity\": {\"condition\": {\"param\": \"hover\", \"empty\": false, \"value\": 0.9}, \"value\": 0}, \"tooltip\": [{\"field\": \"Mon\", \"title\": \"Month\"}, {\"field\": \"Yr\", \"title\": \"Year\"}, {\"field\": \"Daily % Change\", \"format\": \"+.3%\", \"title\": \"Avg daily move\"}, {\"field\": \"Daily Move Upper\", \"format\": \"+.3%\", \"title\": \"+1σ\"}, {\"field\": \"Daily Move Lower\", \"format\": \"+.3%\", \"title\": \"−1σ\"}]}}]}'"
                 }
               }
             },
-            "axisType": {
+            "jsonConfig": {
               "expr": {
                 "Literal": {
-                  "Value": "'Categorical'"
+                  "Value": "'{\"background\": \"#0E1223\", \"padding\": {\"left\": 24, \"right\": 24, \"top\": 16, \"bottom\": 12}, \"font\": \"Segoe UI\", \"view\": {\"stroke\": null}, \"axis\": {\"labelColor\": \"#94A3B8\", \"titleColor\": \"#94A3B8\", \"labelFontSize\": 30, \"titleFontSize\": 30, \"gridColor\": \"#1E293B\", \"domainColor\": \"#334155\", \"tickColor\": \"#334155\", \"labelPadding\": 10, \"labelFont\": \"Cascadia Mono\"}, \"axisX\": {\"grid\": false, \"labelFont\": \"Segoe UI\"}, \"legend\": {\"labelColor\": \"#F8FAFC\", \"labelFontSize\": 30, \"titleColor\": \"#94A3B8\", \"symbolSize\": 420, \"orient\": \"top\", \"direction\": \"horizontal\", \"symbolStrokeWidth\": 5}, \"title\": {\"color\": \"#F8FAFC\", \"fontSize\": 40, \"fontWeight\": 600, \"anchor\": \"start\", \"subtitleColor\": \"#94A3B8\", \"subtitleFontSize\": 28, \"offset\": 24}, \"line\": {\"strokeWidth\": 3.5}, \"point\": {\"size\": 110, \"filled\": true, \"stroke\": \"#0E1223\", \"strokeWidth\": 2}, \"bar\": {\"cornerRadiusEnd\": 4}, \"scale\": {\"bandPaddingInner\": 0.25}, \"axisY\": {\"minExtent\": 130, \"maxExtent\": 130}}'"
                 }
               }
             },
-            "concatenateLabels": {
+            "renderMode": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "valueAxis": [
-        {
-          "properties": {
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "18D"
+                  "Value": "'svg'"
                 }
               }
             },
-            "showAxisTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "legend": [
-        {
-          "properties": {
-            "show": {
+            "enableTooltips": {
               "expr": {
                 "Literal": {
                   "Value": "true"
                 }
               }
             },
-            "position": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Top'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "18D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1F6FEB'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "FCT_INDICATOR_DAILY.Daily % Change"
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#94A3B8'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "FCT_INDICATOR_DAILY.Daily Move Upper"
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#94A3B8'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "FCT_INDICATOR_DAILY.Daily Move Lower"
-          }
-        }
-      ],
-      "lineStyles": [
-        {
-          "properties": {
-            "strokeWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "4D"
-                }
-              }
-            },
-            "showMarker": {
+            "enableContextMenu": {
               "expr": {
                 "Literal": {
                   "Value": "true"
                 }
               }
             },
-            "markerSize": {
+            "version": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "'6.4.3'"
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "FCT_INDICATOR_DAILY.Daily % Change"
           }
-        },
+        }
+      ],
+      "stateManagement": [
         {
           "properties": {
-            "strokeWidth": {
+            "viewportHeight": {
               "expr": {
                 "Literal": {
-                  "Value": "2D"
+                  "Value": "470D"
                 }
               }
             },
-            "lineStyle": {
+            "viewportWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "'dashed'"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "FCT_INDICATOR_DAILY.Daily Move Upper"
-          }
-        },
-        {
-          "properties": {
-            "strokeWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "2D"
+                  "Value": "3720D"
                 }
               }
             },
-            "lineStyle": {
+            "supportFieldConfiguration": {
               "expr": {
                 "Literal": {
-                  "Value": "'dashed'"
+                  "Value": "'{\"Month Start\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"Daily % Change\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"Daily Move Upper\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"Daily Move Lower\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false}}'"
+                }
+              }
+            },
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "consolidateFieldParameters": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "FCT_INDICATOR_DAILY.Daily Move Lower"
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.1.0'"
+                }
+              }
+            }
           }
         }
       ]
@@ -299,21 +193,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'USD/CLP daily % change by month: average and ±1σ range'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "30D"
+                  "Value": "false"
                 }
               }
             }
@@ -333,34 +213,84 @@
           }
         }
       ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0E1223'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
       "padding": [
         {
           "properties": {
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "24D"
+                  "Value": "0D"
                 }
               }
             },
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "24D"
+                  "Value": "0D"
                 }
               }
             },
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "28D"
+                  "Value": "0D"
                 }
               }
             },
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "28D"
+                  "Value": "0D"
                 }
               }
             }

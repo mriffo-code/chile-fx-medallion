@@ -6,7 +6,7 @@
     "y": 40.399002493765586,
     "z": 0,
     "height": 121.19700748129677,
-    "width": 3722.0947630922692,
+    "width": 1440,
     "tabOrder": 0
   },
   "visual": {
@@ -22,19 +22,136 @@
                     "value": "Chilean indicators — UF, USD/CLP, EUR/CLP",
                     "textStyle": {
                       "fontSize": "40pt",
-                      "fontWeight": "bold"
+                      "fontWeight": "bold",
+                      "color": "#F8FAFC"
                     }
-                  },
+                  }
+                ]
+              },
+              {
+                "textRuns": [
                   {
-                    "value": "   ·   Source: mindicador.cl → S3 → Snowflake → dbt GOLD (tested)",
+                    "value": "Source: mindicador.cl → S3 → Snowflake → dbt GOLD (tested)",
                     "textStyle": {
                       "fontSize": "20pt",
-                      "color": "#6B7280"
+                      "color": "#F8FAFC"
                     }
                   }
                 ]
               }
             ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0E1223'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
           }
         }
       ]

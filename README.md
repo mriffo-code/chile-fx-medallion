@@ -69,7 +69,7 @@ Other targets: `make test`, `make lint`, `make load`, `make build`, `make dq-dem
 - **CI/CD:** `dbt build` against an ephemeral schema on every PR, plus slim CI (`state:modified+`).
 - **Observability:** dbt artifacts → elementary or a dbt test-results table, with alerts on failure.
 
-Progress log and every decision: [PROGRESS.md](PROGRESS.md). Power BI build guide: [delivery/POWERBI_GUIDE.md](delivery/POWERBI_GUIDE.md).
+Progress log and every decision: [PROGRESS.md](PROGRESS.md). Power BI build guide: [delivery/POWERBI_GUIDE.md](delivery/POWERBI_GUIDE.md). History for 2023–2025 is backfilled from the CMF Bancos API (`extract/cmf_history.py`, same Pydantic gate and bronze format), because mindicador.cl's past-year endpoints are unreliable. The report uses two AppSource visuals: **Deneb** (Vega-Lite charts) and **HTML Content** (KPI cards); Power BI Desktop downloads them on first open.
 
 
 ## More

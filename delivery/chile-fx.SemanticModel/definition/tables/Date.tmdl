@@ -52,8 +52,28 @@ table Date
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Month No'
+		dataType: int64
+		formatString: 0
+		lineageTag: 082649f8-6b87-5395-b127-2b9ef9ec1b4a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month No]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name'
+		dataType: string
+		lineageTag: 6df5e456-51c4-5e74-a1de-ffd4ba3c1eee
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Name]
+		sortByColumn: 'Month No'
+
+		annotation SummarizationSetBy = Automatic
+
 	partition Date = calculated
 		mode: import
-		source = VAR _min = MIN ( FCT_INDICATOR_DAILY[OBS_DATE] ) VAR _max = MAX ( FCT_INDICATOR_DAILY[OBS_DATE] ) RETURN ADDCOLUMNS ( CALENDAR ( DATE ( YEAR ( _min ), 1, 1 ), DATE ( YEAR ( _max ), 12, 31 ) ), "Year", YEAR ( [Date] ), "Month", FORMAT ( [Date], "yyyy-mm" ), "Month Start", DATE ( YEAR ( [Date] ), MONTH ( [Date] ), 1 ), "Month Label", FORMAT ( [Date], "mmm yyyy" ) )
+		source = VAR _min = MIN ( FCT_INDICATOR_DAILY[OBS_DATE] ) VAR _max = MAX ( FCT_INDICATOR_DAILY[OBS_DATE] ) RETURN ADDCOLUMNS ( CALENDAR ( DATE ( YEAR ( _min ), 1, 1 ), DATE ( YEAR ( _max ), 12, 31 ) ), "Year", YEAR ( [Date] ), "Month", FORMAT ( [Date], "yyyy-mm" ), "Month Start", DATE ( YEAR ( [Date] ), MONTH ( [Date] ), 1 ), "Month Label", FORMAT ( [Date], "mmm yyyy" ), "Month No", MONTH ( [Date] ), "Month Name", SWITCH ( MONTH ( [Date] ), 1, "Jan", 2, "Feb", 3, "Mar", 4, "Apr", 5, "May", 6, "Jun", 7, "Jul", 8, "Aug", 9, "Sep", 10, "Oct", 11, "Nov", 12, "Dec" ) )
 
 	annotation PBI_Id = 9848d0e982ad4282b40e8386efb09b47

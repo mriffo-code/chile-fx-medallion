@@ -4,5 +4,27 @@
   "displayName": "Chilean indicators",
   "displayOption": "FitToPage",
   "height": 2160,
-  "width": 3840
+  "width": 3840,
+  "visualInteractions": [
+    {
+      "source": "slicer_indicator",
+      "target": "kpi_uf",
+      "type": "NoFilter"
+    },
+    {
+      "source": "slicer_indicator",
+      "target": "kpi_dolar",
+      "type": "NoFilter"
+    },
+    {
+      "source": "slicer_indicator",
+      "target": "kpi_euro",
+      "type": "NoFilter"
+    },
+    {
+      "source": "slicer_indicator",
+      "target": "usd_returns_band",
+      "type": "NoFilter"
+    }
+  ]
 }
